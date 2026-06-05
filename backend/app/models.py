@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import uuid4
 
@@ -40,7 +40,7 @@ class Workflow(BaseModel):
     name: str = "Untitled workflow"
     nodes: list[WorkflowNode] = Field(default_factory=list)
     edges: list[WorkflowEdge] = Field(default_factory=list)
-    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class SaveWorkflowRequest(BaseModel):
@@ -63,6 +63,6 @@ class RunReport(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid4()))
     workflow_id: str
     status: Literal["success", "error"] = "success"
-    started_at: datetime = Field(default_factory=datetime.utcnow)
+    started_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     finished_at: datetime | None = None
     node_results: dict[str, NodeRunResult] = Field(default_factory=dict)

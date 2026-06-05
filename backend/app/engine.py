@@ -5,7 +5,7 @@ import subprocess
 import sys
 import time
 from collections import defaultdict, deque
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +41,7 @@ class WorkflowEngine:
                     status="error",
                     error=str(exc),
                 )
-            report.finished_at = datetime.utcnow()
+            report.finished_at = datetime.now(UTC)
             return report
 
         received: dict[str, dict[str, Any]] = defaultdict(dict)
@@ -70,7 +70,7 @@ class WorkflowEngine:
                 received[edge.target][edge.target_input] = result.outputs[edge.source_output]
                 triggered_nodes.add(edge.target)
 
-        report.finished_at = datetime.utcnow()
+        report.finished_at = datetime.now(UTC)
         if any(result.status == "error" for result in report.node_results.values()):
             report.status = "error"
         # Keep the total run measurable for future extension without widening the API today.

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .models import RunReport, SaveWorkflowRequest, Workflow
@@ -19,7 +19,7 @@ class JsonStore:
             "name": payload.name,
             "nodes": payload.nodes,
             "edges": payload.edges,
-            "updated_at": datetime.utcnow(),
+            "updated_at": datetime.now(UTC),
         }
         if payload.id:
             workflow_data["id"] = payload.id
@@ -33,6 +33,13 @@ class JsonStore:
     def get_workflow(self, workflow_id: str) -> Workflow | None:
         raw = self._read()["workflows"].get(workflow_id)
         return Workflow.model_validate(raw) if raw else None
+
+    def list_workflows(self) -> list[Workflow]:
+        workflows = [
+            Workflow.model_validate(raw)
+            for raw in self._read()["workflows"].values()
+        ]
+        return sorted(workflows, key=lambda workflow: workflow.updated_at, reverse=True)
 
     def save_run(self, report: RunReport) -> RunReport:
         data = self._read()
