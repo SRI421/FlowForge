@@ -1,0 +1,260 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #1d2433;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f7fb;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #c8d1df;
+  border-radius: 6px;
+  padding: 9px 11px;
+  background: #ffffff;
+  color: #1d2433;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #edf3fa;
+}
+
+button.primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.appShell {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 390px;
+  height: 100vh;
+}
+
+.sidebar,
+.configPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid #d8e0ec;
+  background: #ffffff;
+  padding: 18px;
+}
+
+.configPanel {
+  overflow: auto;
+  border-right: 0;
+  border-left: 1px solid #d8e0ec;
+}
+
+.sidebar h1,
+.configPanel h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.sidebar p {
+  margin: 6px 0 0;
+  color: #65758b;
+  font-size: 13px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.message {
+  border: 1px solid #d8e0ec;
+  border-radius: 6px;
+  padding: 10px;
+  color: #40516a;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.canvas {
+  min-width: 0;
+  height: 100vh;
+}
+
+.workflowNode {
+  min-width: 190px;
+  border: 2px solid #b9c5d6;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(28, 38, 57, 0.08);
+  overflow: hidden;
+}
+
+.workflowNode.selected {
+  border-color: #2563eb;
+}
+
+.workflowNode.nodeSuccess {
+  border-color: #16a34a;
+}
+
+.workflowNode.nodeError {
+  border-color: #dc2626;
+}
+
+.workflowNode.nodeSkipped {
+  border-color: #94a3b8;
+  opacity: 0.72;
+}
+
+.nodeHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4e9f2;
+  font-weight: 700;
+}
+
+.nodeHeader small {
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.handleRows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.handleLabel {
+  position: relative;
+  min-height: 24px;
+  color: #40516a;
+}
+
+.inputLabel {
+  padding-left: 10px;
+}
+
+.outputLabel {
+  padding-right: 10px;
+  text-align: right;
+}
+
+.nodeFooter {
+  border-top: 1px solid #e4e9f2;
+  padding: 7px 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.configPanel label {
+  display: grid;
+  gap: 6px;
+  color: #40516a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.configPanel input,
+.configPanel textarea {
+  width: 100%;
+  border: 1px solid #c8d1df;
+  border-radius: 6px;
+  padding: 9px 10px;
+  color: #1d2433;
+  font-weight: 400;
+}
+
+.configPanel textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.editorLabel .cm-editor {
+  border: 1px solid #c8d1df;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.loadRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.runDetails {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid #d8e0ec;
+  margin-top: 6px;
+  padding-top: 14px;
+}
+
+.runDetails h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.statusPill {
+  width: max-content;
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.statusPill.success {
+  background: #16a34a;
+}
+
+.statusPill.error {
+  background: #dc2626;
+}
+
+.statusPill.skipped {
+  background: #64748b;
+}
+
+pre {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid #d8e0ec;
+  border-radius: 6px;
+  background: #f8fafc;
+  padding: 10px;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 1100px) {
+  .appShell {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .configPanel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(390px, 92vw);
+    box-shadow: -10px 0 30px rgba(28, 38, 57, 0.14);
+    z-index: 10;
+  }
+}
