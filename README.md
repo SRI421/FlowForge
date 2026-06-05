@@ -4,9 +4,9 @@ FlowForge is a focused MVP of a workflow automation engine inspired by n8n and Z
 
 ## Run Locally
 
-Backend:
+Backend on Windows PowerShell:
 
-```bash
+```powershell
 cd backend
 python -m venv .venv
 .venv\Scripts\activate
@@ -14,15 +14,27 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Frontend:
+Frontend in a second terminal:
 
-```bash
+```powershell
 cd frontend
 npm install
-npm run dev
+npm.cmd run dev
 ```
 
 Open `http://localhost:5173`. The frontend proxies `/api` requests to `http://127.0.0.1:8000`.
+
+If `npm` is not blocked by the Windows execution policy, `npm run dev` also works.
+
+## Docker
+
+If Docker is available, both services can be started with:
+
+```bash
+docker compose up
+```
+
+The backend runs on `http://127.0.0.1:8000` and the frontend runs on `http://localhost:5173`.
 
 ## What Works
 
@@ -31,6 +43,7 @@ Open `http://localhost:5173`. The frontend proxies `/api` requests to `http://12
 - Code Node with configurable Python code, inputs, and outputs.
 - Node and edge creation/deletion.
 - Save/load through FastAPI.
+- Workflow listing through FastAPI.
 - Full workflow execution with topological ordering and cycle detection.
 - Barrier semantics: a node runs only after all connected inputs have values.
 - Conditional branching: returned `None` or missing output keys do not trigger downstream edges.
@@ -49,6 +62,14 @@ React Flow Canvas -> Zustand Store -> FastAPI -> JsonStore
                                       -> WorkflowEngine -> sandbox subprocess
 ```
 
+Runtime workflow and run data is stored locally in:
+
+```text
+backend/data/flowforge.json
+```
+
+This file is ignored by Git because it is local runtime state.
+
 ## Starter Scenario
 
 The app opens with a ready-to-run workflow:
@@ -63,9 +84,38 @@ The Router returns `pass` when `score > 50` and returns `None` for `fail`, so Ou
 ## API
 
 - `POST /api/workflows` saves a workflow.
+- `GET /api/workflows` lists saved workflows.
 - `GET /api/workflows/{id}` loads a workflow.
 - `POST /api/workflows/{id}/run` executes a workflow.
 - `GET /api/workflows/{id}/runs/{run_id}` returns a previous run report.
+
+## Manual Demo Checklist
+
+1. Open `http://localhost:5173`.
+2. Click `Run` on the starter workflow.
+3. Confirm Trigger, Router, and Output A turn green, while Output B turns gray.
+4. Select each node and inspect status, outputs, errors, and duration in the right panel.
+5. Change the Trigger payload from `{"score": 75}` to `{"score": 25}`.
+6. Click `Save`, then `Run`.
+7. Confirm Output A is skipped and Output B succeeds.
+8. Change a Code Node to raise an exception and confirm the node turns red without crashing the app.
+9. Add a Code Node, connect it to an output, save, and run.
+10. Save the workflow, copy the workflow id, clear/select the canvas, and load it by id.
+
+## Tests
+
+Backend tests:
+
+```powershell
+python -m pytest backend/tests
+```
+
+Frontend production build:
+
+```powershell
+cd frontend
+npm.cmd run build
+```
 
 ## Tradeoffs
 
