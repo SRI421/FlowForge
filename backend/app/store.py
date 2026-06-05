@@ -39,7 +39,7 @@ class JsonStore:
             Workflow.model_validate(raw)
             for raw in self._read()["workflows"].values()
         ]
-        return sorted(workflows, key=lambda workflow: workflow.updated_at, reverse=True)
+        return sorted(workflows, key=_workflow_sort_key, reverse=True)
 
     def save_run(self, report: RunReport) -> RunReport:
         data = self._read()
@@ -61,3 +61,9 @@ class JsonStore:
         with temp_path.open("w", encoding="utf-8") as file:
             json.dump(data, file, indent=2)
         temp_path.replace(self.path)
+
+
+def _workflow_sort_key(workflow: Workflow) -> datetime:
+    if workflow.updated_at.tzinfo is None:
+        return workflow.updated_at.replace(tzinfo=UTC)
+    return workflow.updated_at.astimezone(UTC)

@@ -38,6 +38,11 @@ def list_workflows() -> list[Workflow]:
     return store.list_workflows()
 
 
+@app.get("/api/workflows/", response_model=list[Workflow], include_in_schema=False)
+def list_workflows_slash() -> list[Workflow]:
+    return store.list_workflows()
+
+
 @app.get("/api/workflows/{workflow_id}", response_model=Workflow)
 def get_workflow(workflow_id: str) -> Workflow:
     workflow = store.get_workflow(workflow_id)
